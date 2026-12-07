@@ -1,0 +1,26 @@
+{
+  "profiles": {
+    "broadcast_hd": {
+      "description": "Full HD broadcast delivery baseline",
+      "video": {"min_width": 1920, "min_height": 1080, "min_fps": 25, "min_bitrate": 8000000, "codecs": ["h264", "hevc", "mpeg2video"]},
+      "audio": {"required": true, "codecs": ["aac", "ac3", "mp2", "pcm_s16le"], "min_channels": 2, "sample_rates": [48000]},
+      "container_extensions": [".mp4", ".mov", ".mxf", ".mkv"],
+      "duration": {"min_seconds": 1}
+    },
+    "ott_1080p": {
+      "description": "1080p OTT delivery",
+      "video": {"min_width": 1920, "min_height": 1080, "min_fps": 23.976, "min_bitrate": 4000000, "codecs": ["h264", "hevc", "av1"]},
+      "audio": {"required": true, "codecs": ["aac", "eac3", "opus"], "min_channels": 2, "sample_rates": [44100, 48000]},
+      "container_extensions": [".mp4", ".mov", ".mkv", ".webm"],
+      "duration": {"min_seconds": 1}
+    },
+    "social_720p": {
+      "description": "720p social media delivery",
+      "video": {"min_width": 1280, "min_height": 720, "min_fps": 24, "min_bitrate": 1500000, "codecs": ["h264", "hevc", "av1"]},
+      "audio": {"required": false, "codecs": ["aac", "opus", "mp3"], "min_channels": 1, "sample_rates": [44100, 48000]},
+      "container_extensions": [".mp4", ".mov", ".mkv", ".webm"],
+      "duration": {"min_seconds": 0.1}
+    }
+  },
+  "validation": {"variable_frame_rate": "warning", "unexpected_sample_rate": "warning", "no_audio": "error"}
+}

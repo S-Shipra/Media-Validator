@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MediaCheck — Broadcast QC Suite</title><link rel="stylesheet" href="/styles.css?v=4">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">◉</span><span><b>MediaCheck</b><small>Broadcast QC Suite</small></span></div>
+    <nav><button class="nav active" data-page="run"><span>▶</span> Run <i>01</i></button><button class="nav" data-page="results"><span>▤</span> Results <i>02</i></button><button class="nav" data-page="insights"><span>▥</span> Insights <i>03</i></button></nav>
+    <div class="side-foot"><span class="green-dot"></span> ffprobe connected <small id="profile-count">spec.json · profiles</small></div>
+  </aside>
+  <main>
+    <section class="page active" id="page-run">
+      <header class="page-head"><div><h1>Run validation</h1><p>Select a delivery spec, point to your media folder, and probe every clip in parallel.</p></div><span class="chip muted">ⓘ &nbsp;Preview error alert</span></header>
+      <div class="profile-grid" id="profile-grid"></div>
+      <div class="run-grid">
+        <article class="card config"><h2>Configuration</h2>
+          <div class="field"><label for="folder">Media folder path</label><input id="folder" placeholder="C:\Media\Incoming" value=""><small class="hint" id="folder-hint">Enter a folder path on the computer running this dashboard.</small></div>
+          <div class="field"><label for="profile">Spec profile</label><select id="profile"></select></div>
+          <div class="parallel"><div><b>Parallel processing</b><small>Scan multiple clips concurrently with threads</small></div><label class="switch"><input type="checkbox" id="parallel" checked><span></span></label><div class="range-row"><label for="workers">Worker threads</label><span id="worker-label">4 workers</span><input id="workers" type="range" min="1" max="16" value="4"></div></div>
+          <div class="field checkline"><input type="checkbox" id="recursive"><label for="recursive">Include subfolders</label></div>
+          <button class="primary full" id="run-button">▶ &nbsp; Run Validation</button>
+          <div class="progress-box hidden" id="progress"><div><b id="progress-count">Preparing…</b><span id="progress-pct">0%</span></div><div class="progress-track"><i id="progress-bar"></i></div><small id="progress-file">Waiting for files…</small></div>
+          <p class="error-text hidden" id="run-error"></p>
+        </article>
+        <article class="card spec"><div class="spec-head"><div><h2>Spec preview</h2><p>Read-only rules loaded from spec.json</p></div><span class="chip blue" id="spec-name">broadcast_hd</span></div><div class="table-scroll"><table><thead><tr><th>Rule</th><th>Requirement</th><th>Severity</th></tr></thead><tbody id="spec-rows"></tbody></table></div></article>
+      </div>
+    </section>
+    <section class="page" id="page-results">
+      <header class="page-head"><div><h1>Validation results</h1><p id="results-subtitle">Run a folder validation to see file results here.</p></div><button class="primary" id="download" disabled>↓ &nbsp;Download CSV</button></header>
+      <div class="stats" id="stats"></div>
+      <div class="toolbar"><input id="search" placeholder="⌕  Search by filename…"><label>Status <select id="status-filter"><option value="all">All statuses</option><option>PASS</option><option>PASS_WITH_WARNINGS</option><option>FAIL</option><option>UNREADABLE</option></select></label><label>Codec <select id="codec-filter"><option value="all">All codecs</option></select></label></div>
+      <div class="results-layout"><div class="card result-table"><div class="table-scroll"><table><thead><tr><th>Filename</th><th>Status</th><th>Resolution</th><th>FPS</th><th>Codec</th></tr></thead><tbody id="result-rows"></tbody></table></div><div id="empty-results" class="empty">No files to show. Run a validation first.</div></div><aside class="card inspector" id="inspector"><div class="inspector-top"><span>INSPECTOR</span><span class="badge">—</span><b>Select a file</b></div><div class="inspector-body">Choose a result row to inspect its rules and extracted metadata.</div></aside></div>
+    </section>
+    <section class="page" id="page-insights">
+      <header class="page-head"><div><h1>Insights &amp; logs</h1><p>Failure patterns, status distribution, bitrate spread, and validator diagnostics for the latest run.</p></div></header>
+      <div class="insight-top"><article class="card"><h2>Top issues</h2><p class="subhead">Most frequent rule violations across the scan</p><div id="issues"></div></article><article class="card distribution"><h2>Status distribution</h2><p class="subhead">Share of scanned clips by outcome</p><div class="donut-row"><div class="donut" id="donut"><span>—<small>pass rate</small></span></div><div id="legend"></div></div></article></div>
+      <article class="card bitrate-card"><div class="spec-head"><div><h2>Bitrate distribution</h2><p class="subhead">Video bitrate buckets across readable clips</p></div><span class="chip blue" id="median">Median: —</span></div><div id="bitrate-chart" class="bars"></div></article>
+      <article class="card log-card"><div class="spec-head"><h2>▣ &nbsp;validator.log <small>Latest run</small></h2><select id="log-filter"><option value="all">All</option><option value="ERROR">Error</option><option value="WARNING">Warning</option></select></div><pre id="logs">Run validation to populate diagnostic logs.</pre></article>
+    </section>
+  </main>
+  <script src="/app.js?v=4"></script>
+</body></html>
